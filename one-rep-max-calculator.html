@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One-rep max calculator (Epley, Brzycki, Lombardi) | Reps</title>
+<meta name="description" content="Free one-rep max calculator. Enter weight and reps for your estimated 1RM and a percentage table, with Epley, Brzycki or Lombardi.">
+<meta name="apple-itunes-app" content="app-id=6762486117">
+<link rel="canonical" href="https://jakeintech.github.io/reps-site/one-rep-max-calculator.html">
+<meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reps">
+<meta property="og:title" content="One-rep max calculator (Epley, Brzycki, Lombardi) | Reps">
+<meta property="og:description" content="Free one-rep max calculator. Enter weight and reps for your estimated 1RM and a percentage table, with Epley, Brzycki or Lombardi.">
+<meta property="og:url" content="https://jakeintech.github.io/reps-site/one-rep-max-calculator.html">
+<meta property="og:image" content="https://jakeintech.github.io/reps-site/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-180.png" alt="" width="32" height="32">Reps</a>
+    <nav aria-label="Main">
+      <a class="optional" href="./#features">Features</a>
+      <a href="programs.html">Programs</a>
+      <a class="optional" href="plate-calculator.html">Tools</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <p class="kicker">Free tool</p>
+    <h1>One-rep max calculator</h1>
+    <p class="meta">Enter a set you did: the weight and how many reps. You get your estimated max and the weights for common percentages.</p>
+    <form class="calc" id="orm-form">
+      <div class="fields">
+        <label>Weight <input name="weight" type="number" inputmode="decimal" min="0" step="any" value="225"></label>
+        <label>Unit <select name="unit"><option value="lb">lb</option><option value="kg">kg</option></select></label>
+        <label>Reps <input name="reps" type="number" inputmode="numeric" min="1" max="30" value="5"></label>
+        <label>Formula <select name="formula"><option value="epley">Epley</option><option value="brzycki">Brzycki</option><option value="lombardi">Lombardi</option></select></label>
+      </div>
+      <output id="orm-out" for="orm-form" aria-live="polite"></output>
+      <div class="table-wrap">
+        <table class="compact">
+          <thead><tr><th scope="col">Percent</th><th scope="col">Weight</th></tr></thead>
+          <tbody id="orm-pct">
+          <tr><td>95%</td><td>250 lb</td></tr>
+          <tr><td>90%</td><td>235 lb</td></tr>
+          <tr><td>85%</td><td>225 lb</td></tr>
+          <tr><td>80%</td><td>210 lb</td></tr>
+          <tr><td>75%</td><td>195 lb</td></tr>
+          <tr><td>70%</td><td>185 lb</td></tr>
+          <tr><td>65%</td><td>170 lb</td></tr>
+          <tr><td>60%</td><td>160 lb</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </form>
+    <h2>How it's worked out</h2>
+    <ul>
+      <li><strong>Epley:</strong> weight &times; (1 + reps &divide; 30)</li>
+      <li><strong>Brzycki:</strong> weight &times; 36 &divide; (37 &minus; reps)</li>
+      <li><strong>Lombardi:</strong> weight &times; reps<sup>0.10</sup></li>
+    </ul>
+    <p>A single rep is your max as lifted. Estimates are closest for sets of about 10 reps or fewer. Percentages are
+    rounded to 5 lb or 2.5 kg.</p>
+    <h2>Track it without doing the math</h2>
+    <p>Reps works out your estimated max for every lift from the sets you log, charts it over time and marks each
+    new record. It uses Epley unless you pick Brzycki or Lombardi in Settings.</p>
+    <div class="cta">
+      <p>See your max move, lift by lift.</p>
+      <a class="appstore" href="https://apps.apple.com/app/id6762486117?ppid=1b5b0e1b-e408-4efc-af3f-09f912752154&amp;ct=site-1rm">
+        <span><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="programs.html">Programs</a>
+      <a href="plate-calculator.html">Plate calculator</a>
+      <a href="one-rep-max-calculator.html">One-rep max calculator</a>
+      <a href="switching.html">Switching from Strong or Hevy</a>
+      <a href="support.html">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Use</a>
+    </nav>
+    <p>&copy; 2026 Denvered. Apple, Apple Watch and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var f = document.getElementById('orm-form'), out = document.getElementById('orm-out'), tb = document.getElementById('orm-pct');
+  function est(w, r, k) {
+    if (!(w > 0) || !(r > 0)) return 0;
+    if (r === 1) return w;
+    if (k === 'brzycki') return r < 37 ? w * 36 / (37 - r) : w;
+    if (k === 'lombardi') return w * Math.pow(r, 0.10);
+    return w * (1 + r / 30);
+  }
+  function run() {
+    var w = parseFloat(f.weight.value), r = parseInt(f.reps.value, 10), e = est(w, r, f.formula.value);
+    if (!e) { out.textContent = 'Enter a weight and the reps you got.'; tb.innerHTML = ''; return; }
+    var step = f.unit.value === 'kg' ? 2.5 : 5;
+    out.innerHTML = '<strong>' + Math.round(e) + ' ' + f.unit.value + '</strong>estimated one-rep max';
+    tb.innerHTML = [95, 90, 85, 80, 75, 70, 65, 60].map(function (p) {
+      return '<tr><td>' + p + '%</td><td>' + Math.round(e * p / 100 / step) * step + ' ' + f.unit.value + '</td></tr>';
+    }).join('');
+  }
+  f.addEventListener('input', run);
+  f.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  run();
+})();
+</script>
+</body>
+</html>

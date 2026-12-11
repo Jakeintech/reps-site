@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plate calculator: what to load on each side of the bar | Reps</title>
+<meta name="description" content="Free barbell plate calculator in pounds or kilograms, with a table of common weights. Shows the plates for each side, heaviest first.">
+<meta name="apple-itunes-app" content="app-id=6762486117">
+<link rel="canonical" href="https://jakeintech.github.io/reps-site/plate-calculator.html">
+<meta name="theme-color" content="#F8F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17110F" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reps">
+<meta property="og:title" content="Plate calculator: what to load on each side of the bar | Reps">
+<meta property="og:description" content="Free barbell plate calculator in pounds or kilograms, with a table of common weights. Shows the plates for each side, heaviest first.">
+<meta property="og:url" content="https://jakeintech.github.io/reps-site/plate-calculator.html">
+<meta property="og:image" content="https://jakeintech.github.io/reps-site/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-180.png" alt="" width="32" height="32">Reps</a>
+    <nav aria-label="Main">
+      <a class="optional" href="./#features">Features</a>
+      <a href="programs.html">Programs</a>
+      <a class="optional" href="plate-calculator.html">Tools</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc">
+  <div class="wrap">
+    <p class="kicker">Free tool</p>
+    <h1>Plate calculator</h1>
+    <p class="meta">Type the weight you want on the bar. You get the plates for each side, heaviest first.</p>
+    <form class="calc" id="plate-form" aria-describedby="plate-help">
+      <div class="fields">
+        <label>Weight <input name="target" type="number" inputmode="decimal" min="0" step="any" value="225"></label>
+        <label>Unit <select name="unit"><option value="lb">lb</option><option value="kg">kg</option></select></label>
+        <label>Bar <select name="bar"><option value="45">45 lb bar</option></select></label>
+      </div>
+      <output id="plate-out" for="plate-form" aria-live="polite"></output>
+      <p id="plate-help" class="note">Plates: 45, 35, 25, 10, 5 and 2.5 lb, or 25, 20, 15, 10, 5, 2.5 and 1.25 kg.</p>
+    </form>
+    <h2>Common weights on a 45 lb bar</h2>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th scope="col">On the bar</th><th scope="col">Each side</th></tr></thead>
+        <tbody>
+          <tr><td>95 lb</td><td>25</td></tr>
+          <tr><td>135 lb</td><td>45</td></tr>
+          <tr><td>155 lb</td><td>45 + 10</td></tr>
+          <tr><td>185 lb</td><td>45 + 25</td></tr>
+          <tr><td>205 lb</td><td>45 + 35</td></tr>
+          <tr><td>225 lb</td><td>45 + 45</td></tr>
+          <tr><td>245 lb</td><td>45 + 45 + 10</td></tr>
+          <tr><td>275 lb</td><td>45 + 45 + 25</td></tr>
+          <tr><td>315 lb</td><td>45 + 45 + 45</td></tr>
+          <tr><td>365 lb</td><td>45 + 45 + 45 + 25</td></tr>
+          <tr><td>405 lb</td><td>45 + 45 + 45 + 45</td></tr>
+          <tr><td>495 lb</td><td>45 + 45 + 45 + 45 + 45</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Common weights on a 20 kg bar</h2>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th scope="col">On the bar</th><th scope="col">Each side</th></tr></thead>
+        <tbody>
+          <tr><td>40 kg</td><td>10</td></tr>
+          <tr><td>60 kg</td><td>20</td></tr>
+          <tr><td>80 kg</td><td>25 + 5</td></tr>
+          <tr><td>100 kg</td><td>25 + 15</td></tr>
+          <tr><td>120 kg</td><td>25 + 25</td></tr>
+          <tr><td>140 kg</td><td>25 + 25 + 10</td></tr>
+          <tr><td>160 kg</td><td>25 + 25 + 20</td></tr>
+          <tr><td>180 kg</td><td>25 + 25 + 25 + 5</td></tr>
+          <tr><td>200 kg</td><td>25 + 25 + 25 + 15</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>In the gym</h2>
+    <p>Reps has this calculator built in, and works your warm-up sets out to the plates you load. Tell it which
+    plates and bar your gym has and it uses those. It's free, with no account.</p>
+    <div class="cta">
+      <p>Plate math on every set, free.</p>
+      <a class="appstore" href="https://apps.apple.com/app/id6762486117?ppid=8a3717a9-7f69-4541-a465-d9e930393db8&amp;ct=site-plates">
+        <span><small>Download on the</small><strong>App Store</strong></span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="programs.html">Programs</a>
+      <a href="plate-calculator.html">Plate calculator</a>
+      <a href="one-rep-max-calculator.html">One-rep max calculator</a>
+      <a href="switching.html">Switching from Strong or Hevy</a>
+      <a href="support.html">Support</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms-of-service.html">Terms of Use</a>
+    </nav>
+    <p>&copy; 2026 Denvered. Apple, Apple Watch and App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+<script>
+(function () {
+  var f = document.getElementById('plate-form'), out = document.getElementById('plate-out');
+  var plates = { lb: [45, 35, 25, 10, 5, 2.5], kg: [25, 20, 15, 10, 5, 2.5, 1.25] };
+  var bars = { lb: [45, 35, 15], kg: [20, 15, 10] };
+  function fillBars() {
+    var u = f.unit.value, sel = f.bar, keep = sel.selectedIndex;
+    sel.innerHTML = '';
+    bars[u].forEach(function (b) { var o = document.createElement('option'); o.value = b; o.textContent = b + ' ' + u + ' bar'; sel.appendChild(o); });
+    sel.selectedIndex = keep > -1 && keep < bars[u].length ? keep : 0;
+  }
+  function run() {
+    var u = f.unit.value, t = parseFloat(f.target.value), bar = parseFloat(f.bar.value);
+    if (!(t > 0)) { out.innerHTML = 'Enter the weight you want on the bar.'; return; }
+    if (t < bar) { out.innerHTML = 'That is lighter than the bar (' + bar + ' ' + u + ').'; return; }
+    var rem = (t - bar) / 2, list = [];
+    plates[u].forEach(function (p) { while (rem >= p - 1e-9) { list.push(p); rem -= p; } });
+    var loaded = bar + 2 * list.reduce(function (a, b) { return a + b; }, 0);
+    var html = '<strong>' + (list.length ? list.join(' + ') : 'Just the bar') + '</strong>' + (list.length ? 'on each side' : '');
+    html += '<ul class="plates" aria-hidden="true">' + list.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
+    if (Math.abs(loaded - t) > 0.01) html += '<p>Closest with standard plates: ' + loaded + ' ' + u + '.</p>';
+    out.innerHTML = html;
+  }
+  f.unit.addEventListener('change', function () { fillBars(); f.target.value = f.unit.value === 'kg' ? 100 : 225; run(); });
+  f.addEventListener('input', run);
+  f.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  fillBars(); run();
+})();
+</script>
+</body>
+</html>
