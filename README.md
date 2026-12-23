@@ -8,5 +8,9 @@ Source of truth for `index.html`, `privacy-policy.html`, `support.html`,
 (copy changes from there). `terms-of-service.html` and `health-disclaimer.html`
 live only here for now.
 
+The guide pages (Lock Screen, progressive overload, year in review, Apple Watch,
+no account, switching, programs and calculators) also live only here. `index.html`
+links to them, so carry those links into `site/` before copying it over again.
+
 The app links to these exact paths (`Shared/Services/LegalURLs.swift` in the app
 repo), so don't rename files.
